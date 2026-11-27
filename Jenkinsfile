@@ -20,7 +20,7 @@ pipeline {
                 branch 'main'
             }
             steps {
-                input message: 'Approve s3 bucket creation'
+                input message: 'Approve s3 bucket '
             }
         }
 
