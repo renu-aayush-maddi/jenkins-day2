@@ -8,20 +8,22 @@ pipeline {
                 sh 'terraform init'
             }
         }
+
         stage('Plan') {
             steps {
                 sh 'terraform plan'
             }
         }
+
         stage('Approval') {
             when {
                 branch 'main'
             }
-            input {
-                message 'Approve S3 bucket creation?'
-                ok 'Approve'
+            steps {
+                input message: 'Approve s3 bucket creation'
             }
         }
+
         stage('Apply') {
             when {
                 branch 'main'
