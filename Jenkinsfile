@@ -15,22 +15,19 @@ pipeline {
         }
         stage('Approval') {
             when {
-                branch 'master'
+                branch 'main'
             }
             input {
                 message 'Approve S3 bucket creation?'
                 ok 'Approve'
             }
-            steps {
-                echo 'Approved'
-            }
         }
         stage('Apply') {
             when {
-                branch 'master'
+                branch 'main'
             }
             steps {
-                sh 'terraform apply -auto-approve'
+                sh 'terraform apply'
             }
         }
     }
