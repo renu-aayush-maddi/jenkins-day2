@@ -15,13 +15,22 @@ pipeline {
             }
         }
 
+        stage('Credential Test') {
+            environment {
+                DEMO_SECRET = credentials('test')
+            }
+                steps {
+                    sh 'echo "Credential accessed successfully"'
+                }
+        }
+
         stage('Approval') {
             when {
                 branch 'main'
             }
             steps {
                 input message: 'Approve s3 bucket '
-            }
+                }
         }
 
         stage('Apply') {
