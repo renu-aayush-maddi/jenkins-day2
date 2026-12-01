@@ -3,5 +3,5 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "demo" {
-  bucket = "jenkins-day2-terraform-renu-2026"
+  bucket = "github-day4-terraform-renu-2026"
 }
