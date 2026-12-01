@@ -20,7 +20,7 @@ jobs:
           role-to-assume: arn:aws:iam::590852515231:role/aayush-github-actions-tf-role
           aws-region: us-east-1
       - uses: hashicorp/setup-terraform@v3
-      
+
       - run: terraform init
 
 
@@ -36,6 +36,20 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
       - run: terraform init
       - run: terraform plan
+
+  approval:
+    needs: plan
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Manual Approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ github.token }}
+          approvers: renu-aayush-maddi
+          minimum-approvals: 1
+          issue-title: "Approve Terraform Apply"
+          issue-body: "Please review and approve Terraform deployment."
 
   apply:
     needs: plan
