@@ -52,7 +52,7 @@ jobs:
           issue-body: "Please review and approve Terraform deployment."
 
   apply:
-    needs: plan
+    needs: approval
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
