@@ -20,6 +20,7 @@ jobs:
           role-to-assume: arn:aws:iam::590852515231:role/aayush-github-actions-tf-role
           aws-region: us-east-1
       - uses: hashicorp/setup-terraform@v3
+      
       - run: terraform init
 
 
