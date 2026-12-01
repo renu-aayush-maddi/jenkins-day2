@@ -30,7 +30,6 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
 
       - run: terraform init
-
   plan:
     needs: init
     runs-on: ubuntu-latest
