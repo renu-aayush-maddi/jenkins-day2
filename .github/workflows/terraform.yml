@@ -50,7 +50,7 @@ jobs:
           approvers: renu-aayush-maddi
           minimum-approvals: 1
           issue-title: "Approve Terraform Apply"
-          issue-body: "Please review and approve Terraform deployment."
+          issue-body: "review and approve"
 
   apply:
     needs: approval
