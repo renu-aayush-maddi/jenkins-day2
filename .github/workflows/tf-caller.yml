@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   terraform:
-    uses: ./.github/workflows/terraform-reusable.yml
+    uses: ./.github/workflows/tf-reusable.yml
