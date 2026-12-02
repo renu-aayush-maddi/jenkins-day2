@@ -22,9 +22,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build
-        run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/github-actions-demo:latest .
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/github-actions-demo:latest .
 
       - name: Push Docker Image
-        run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/github-actions-demo:latest
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/github-actions-demo:latest
