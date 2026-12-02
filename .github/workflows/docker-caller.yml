@@ -1,0 +1,12 @@
+
+name: Docker Application
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker:
+    uses: ./.github/workflows/docker-reusable.yml
+    secrets: inherit
